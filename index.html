@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#171717">
 <title>Las Ficheras Wrapped 2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,18 +12,23 @@
 :root{
   --red:#d92323;--green:#087f3f;--orange:#f97316;--cream:#fff7e8;
   --yellow:#ffd23f;--ink:#171717;--purple:#6d28d9;--teal:#0f766e;--pink:#ec4899;
+  /* altura real visivel, definida pelo JS via visualViewport */
+  --app-height:100svh;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%}
+html,body{height:var(--app-height)}
 body{
   font-family:"Archivo",Arial,sans-serif;background:var(--ink);color:var(--cream);
-  overflow:hidden;-webkit-text-size-adjust:100%;
+  overflow:hidden;overscroll-behavior:none;-webkit-text-size-adjust:100%;
 }
 .app{
-  height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;
+  height:var(--app-height);display:grid;grid-template-rows:auto minmax(0,1fr) auto;
   overflow:hidden;
 }
-header{padding:12px 16px 0;background:var(--ink);position:relative;z-index:3}
+header{
+  padding:clamp(10px,env(safe-area-inset-top),18px) 16px 0;
+  background:var(--ink);position:relative;z-index:3;
+}
 .progress{display:flex;gap:5px;margin-bottom:10px}
 .progress i{height:5px;flex:1;border-radius:99px;background:rgba(255,247,232,.32)}
 .progress i.on{background:var(--cream)}
@@ -64,13 +70,15 @@ p{font-size:clamp(19px,3.4vw,29px);line-height:1.28;font-weight:700;max-width:68
 .stat{background:rgba(0,0,0,.28);border:2px solid rgba(255,247,232,.55);border-radius:16px;
   padding:12px 15px;font-size:18px;font-weight:900}
 .card{
-  width:min(430px,100%);margin:auto;aspect-ratio:4/5;max-height:min(72dvh,640px);
+  width:min(430px,100%);margin:auto;aspect-ratio:4/5;
+  max-height:min(calc(var(--app-height)*.72),640px);
   border:4px solid var(--cream);border-radius:28px;padding:18px;position:relative;overflow:hidden;
   display:flex;flex-direction:column;gap:16px;
   background:linear-gradient(155deg,rgba(255,247,232,.24),rgba(0,0,0,.34));
   box-shadow:0 24px 60px rgba(0,0,0,.28);
 }
 .thumb-wrap{
+  --embed-width:100%;--embed-height:100%;--embed-scale:1;
   position:relative;flex:1;min-height:0;border-radius:18px;overflow:hidden;
   border:2px solid rgba(255,247,232,.65);background:var(--cream);
 }
@@ -79,19 +87,19 @@ p{font-size:clamp(19px,3.4vw,29px);line-height:1.28;font-weight:700;max-width:68
   padding:24px;text-align:center;font-weight:900;font-size:19px;letter-spacing:.03em;
   color:var(--ink);background:var(--cream);
 }
-.thumb-wrap .instagram-media{
-  position:absolute!important;inset:0!important;z-index:1;
-  width:100%!important;min-width:0!important;max-width:none!important;height:100%!important;
-  margin:0!important;padding:0!important;background:#fff!important;
-  display:grid;place-items:center;
+/* EMBED: largura natural minima de 326px, encolhido a escala pelo JS
+   para caber no cartao sem cortar dos lados. */
+.thumb-wrap .instagram-media,
+.thumb-wrap iframe{
+  position:absolute!important;left:0!important;top:0!important;z-index:1;
+  width:var(--embed-width)!important;min-width:326px!important;max-width:none!important;
+  height:var(--embed-height)!important;
+  margin:0!important;padding:0!important;border:0!important;background:#fff!important;
+  transform:scale(var(--embed-scale))!important;transform-origin:top left!important;
 }
+.thumb-wrap .instagram-media{display:grid!important;place-items:center!important}
 .thumb-wrap .instagram-media a{
   color:var(--ink);font-weight:900;font-size:18px;text-align:center;padding:24px;
-}
-.thumb-wrap iframe{
-  position:absolute!important;inset:0!important;z-index:1;
-  width:100%!important;height:100%!important;max-width:none!important;
-  border:0!important;background:#fff;
 }
 .card-body{display:grid;gap:12px;position:relative;z-index:1}
 .card h3{font-family:"Bowlby One",sans-serif;font-size:clamp(28px,6vw,44px);line-height:1;text-transform:uppercase}
@@ -105,8 +113,8 @@ p{font-size:clamp(19px,3.4vw,29px);line-height:1.28;font-weight:700;max-width:68
 .btn::before{content:"▶";font-size:13px;flex:0 0 auto}
 footer{
   display:flex;align-items:center;justify-content:space-between;gap:14px;
-  padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--ink);
-  position:relative;z-index:3;
+  padding:12px 16px clamp(12px,env(safe-area-inset-bottom),18px);
+  background:var(--ink);position:relative;z-index:3;
 }
 .navbtn{background:var(--cream);color:var(--ink);border:0;border-radius:99px;padding:12px 18px;
   min-height:48px;font:900 16px "Archivo",sans-serif;cursor:pointer}
@@ -116,33 +124,33 @@ footer{
 .footer-credit{font-size:13px;font-weight:700;opacity:.92;text-align:center}
 @keyframes pop-in{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
 
-/* ===== MOBILE: preso ao ecrã, sem scroll ===== */
+/* ===== MOBILE: preso a altura real visivel, sem scroll ===== */
 @media(max-width:760px){
-  html,body{height:100dvh}
-  body{position:fixed;inset:0;width:100%}
-  .app{height:100dvh}
-  header{padding:9px 12px 0}
+  html,body,.app{height:var(--app-height)}
+  body{position:static;width:100%}
+  header{padding:clamp(8px,env(safe-area-inset-top),14px) 12px 0}
   .progress{gap:4px;margin-bottom:7px}
   .progress i{height:4px}
   .papel{gap:4px}
   .papel i{flex:1 1 0;height:24px}
-  .slide{padding:14px 16px 16px;overflow:hidden}
+  .slide{padding:12px 16px;overflow:hidden}
   .layout{
     grid-template-columns:minmax(0,1fr);
     grid-template-rows:auto minmax(0,1fr);
-    gap:14px;align-items:stretch;align-content:stretch;
+    gap:12px;align-items:stretch;align-content:stretch;
   }
   .layout.center{
     grid-template-rows:minmax(0,1fr);
     align-items:center;justify-items:stretch;
   }
   .label{font-size:10.5px;padding:6px 9px;margin-bottom:9px}
-  h1{font-size:clamp(46px,14.5vw,66px)}
-  h2{font-size:clamp(32px,9.5vw,44px);margin-bottom:7px}
-  p{font-size:15.5px;line-height:1.28}
+  /* letras pela largura E pela altura real */
+  h1{font-size:clamp(38px,min(14.5vw,calc(var(--app-height)*.075)),66px)}
+  h2{font-size:clamp(27px,min(9.5vw,calc(var(--app-height)*.054)),44px);margin-bottom:7px}
+  p{font-size:clamp(13.5px,calc(var(--app-height)*.022),15.5px);line-height:1.28}
   .num{
-    display:inline-block;font-size:44px;line-height:1;
-    margin:5px 8px 0 0;vertical-align:baseline;
+    display:inline-block;font-size:clamp(32px,calc(var(--app-height)*.06),44px);
+    line-height:1;margin:5px 8px 0 0;vertical-align:baseline;
   }
   .num+p{display:inline-block;font-size:16px}
   .stats{gap:7px;margin-top:11px;flex-wrap:nowrap}
@@ -167,44 +175,46 @@ footer{
   .layout>div>.btn{width:100%;max-width:360px}
   .layout.center .btn{margin-inline:auto}
   .card .btn{justify-self:stretch;width:100%}
-  footer{gap:10px;padding:9px 12px calc(9px + env(safe-area-inset-bottom))}
+  footer{gap:10px;padding:9px 12px clamp(9px,env(safe-area-inset-bottom),16px)}
   .footer-credit{display:none}
   .navbtn{flex:0 0 112px;min-height:46px;padding:10px}
   .counter{flex:1;text-align:center}
+
+  /* modo compacto decidido pelo JS a partir da altura real */
+  body.short .papel{display:none}
+  body.short header{padding-top:8px}
+  body.short .progress{margin-bottom:0}
+  body.short .slide{padding:10px 14px}
+  body.short .layout{gap:10px}
+  body.short .label{margin-bottom:6px}
+  body.short .stats{margin-top:8px}
+  body.short .card{padding:10px;gap:8px}
+  body.short .card h3{font-size:21px}
+  body.short .btn{min-height:40px;padding:9px 14px}
+  body.short footer{padding-top:7px}
+  body.short .navbtn{min-height:42px}
+
+  body.very-short .label{font-size:10px;padding:5px 8px}
+  body.very-short p{
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  body.very-short .num+p{display:inline-block}
+  body.very-short .stats{display:none}
+  /* metrics e botao lado a lado: devolve altura ao embed */
+  body.very-short .card-body{display:flex;align-items:center;gap:8px}
+  body.very-short .card h3{display:none}
+  body.very-short .card .metrics{flex:1 1 auto;min-width:0;font-size:12.5px}
+  body.very-short .card .btn{flex:1 1 auto;width:auto;min-height:38px;padding-inline:12px}
+  body.very-short .counter{font-size:13px}
+  body.very-short .navbtn{flex-basis:96px;font-size:15px}
 }
 @media(max-width:380px){
-  .slide{padding:12px 14px 14px}
-  h1{font-size:43px}
-  h2{font-size:30px}
-  p{font-size:14.5px}
+  .slide{padding:12px 14px}
   .label{font-size:10px}
-  .num{font-size:38px}
   .stat{font-size:12px;padding:7px 4px}
   .card{padding:10px}
-  .card h3{font-size:22px}
   .navbtn{flex-basis:96px;font-size:15px}
   .counter{font-size:14px}
-}
-@media(max-width:760px) and (max-height:700px){
-  .papel{display:none}
-  header{padding-top:8px}
-  .progress{margin-bottom:0}
-  .slide{padding-top:12px;padding-bottom:12px}
-  .layout{gap:11px}
-  .label{margin-bottom:7px}
-  h1{font-size:42px}
-  h2{font-size:29px;margin-bottom:5px}
-  p{font-size:14px;line-height:1.24}
-  .num{font-size:36px;margin-top:3px}
-  .stats{margin-top:8px}
-  .stat{padding:7px 4px;font-size:12.5px}
-  .card{padding:10px;gap:8px}
-  .card-body{gap:7px}
-  .card h3{font-size:21px}
-  .card .metrics{font-size:13px}
-  .btn{min-height:42px;padding:9px 14px;font-size:14.5px}
-  footer{padding-top:8px;padding-bottom:calc(8px + env(safe-area-inset-bottom))}
-  .navbtn{min-height:43px}
 }
 @media(orientation:landscape) and (max-height:540px){
   body{position:static}
@@ -226,7 +236,7 @@ footer{
   .card{aspect-ratio:auto;min-height:0;height:100%;max-height:none;padding:14px;gap:12px}
   .thumb-wrap{flex:1;min-height:0}
   .card h3{font-size:26px}
-  footer{padding-top:8px;padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+  footer{padding-top:8px;padding-bottom:clamp(8px,env(safe-area-inset-bottom),16px)}
   .navbtn{min-height:42px;padding:9px 14px}
 }
 @media(prefers-reduced-motion:reduce){
@@ -391,7 +401,6 @@ footer{
 </footer>
 </div>
 
-<script async src="https://www.instagram.com/embed.js"></script>
 <script>
 const slides=[...document.querySelectorAll('.slide')];
 const progress=document.getElementById('progress');
@@ -400,12 +409,54 @@ const prev=document.getElementById('prev');
 const next=document.getElementById('next');
 let current=0;
 
+/* --- altura real visivel --- */
+function setAppHeight(){
+  const vv=window.visualViewport;
+  const h=Math.round(vv?vv.height:window.innerHeight);
+  if(h>0){
+    document.documentElement.style.setProperty('--app-height',h+'px');
+    document.body.classList.toggle('short',h<740);
+    document.body.classList.toggle('very-short',h<640);
+    requestAnimationFrame(fitAllEmbeds);
+  }
+}
+
+/* --- embed a escala: nunca abaixo dos 326px naturais --- */
+function fitEmbed(wrap){
+  const w=wrap.clientWidth;
+  const h=wrap.clientHeight;
+  if(!w||!h)return;
+  const baseWidth=Math.max(326,w);
+  const scale=w/baseWidth;
+  wrap.style.setProperty('--embed-width',baseWidth+'px');
+  wrap.style.setProperty('--embed-height',Math.round(h/scale)+'px');
+  wrap.style.setProperty('--embed-scale',scale);
+}
+function fitAllEmbeds(){
+  document.querySelectorAll('.thumb-wrap').forEach(fitEmbed);
+}
+if('ResizeObserver' in window){
+  const ro=new ResizeObserver(entries=>{
+    entries.forEach(entry=>fitEmbed(entry.target));
+  });
+  document.querySelectorAll('.thumb-wrap').forEach(wrap=>ro.observe(wrap));
+}
+
+setAppHeight();
+window.addEventListener('resize',setAppHeight);
+window.addEventListener('orientationchange',()=>setTimeout(setAppHeight,120));
+if(window.visualViewport){
+  window.visualViewport.addEventListener('resize',setAppHeight);
+}
+[50,250,700,1500].forEach(t=>setTimeout(setAppHeight,t));
+
 slides.forEach(()=>progress.appendChild(document.createElement('i')));
 const bars=[...progress.children];
 
 function processEmbeds(attempt=0){
   if(window.instgrm&&window.instgrm.Embeds){
     window.instgrm.Embeds.process();
+    requestAnimationFrame(fitAllEmbeds);
     return;
   }
   if(attempt<25){
@@ -439,6 +490,7 @@ function loadEmbed(index){
   blockquote.appendChild(link);
 
   wrap.appendChild(blockquote);
+  fitEmbed(wrap);
   requestAnimationFrame(()=>processEmbeds());
 }
 
@@ -452,6 +504,7 @@ function show(index){
   prev.disabled=current===0;
   next.disabled=current===slides.length-1;
   loadEmbed(current);
+  requestAnimationFrame(fitAllEmbeds);
 }
 
 prev.addEventListener('click',()=>show(current-1));
@@ -484,5 +537,7 @@ document.addEventListener('touchend',event=>{
 
 show(0);
 </script>
+<script async src="https://www.instagram.com/embed.js"></script>
 </body>
 </html>
+
