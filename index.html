@@ -16,29 +16,46 @@
 html,body{height:100%}
 body{
   font-family:"Archivo",Arial,sans-serif;background:var(--ink);color:var(--cream);
-  min-height:100%;min-height:100dvh;overflow-x:clip;
+  overflow-x:clip;-webkit-text-size-adjust:100%;
 }
-.app{min-height:100%;min-height:100dvh;display:grid;grid-template-rows:auto 1fr auto;overflow-x:clip}
-header{padding:12px 16px 0;position:relative;z-index:3}
+.app{
+  height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;
+  overflow:hidden;
+}
+header{padding:12px 16px 0;background:var(--ink);position:relative;z-index:3}
 .progress{display:flex;gap:5px;margin-bottom:10px}
 .progress i{height:5px;flex:1;border-radius:99px;background:rgba(255,247,232,.32)}
 .progress i.on{background:var(--cream)}
-.papel{display:flex;gap:6px;justify-content:center;pointer-events:none}
-.papel i{width:34px;height:42px;flex:0 1 34px;clip-path:polygon(0 0,100% 0,100% 78%,75% 100%,50% 78%,25% 100%,0 78%)}
+.papel{display:flex;gap:6px;justify-content:center;pointer-events:none;overflow:hidden}
+.papel i{width:34px;height:42px;flex:0 1 34px;min-width:0;
+  clip-path:polygon(0 0,100% 0,100% 78%,75% 100%,50% 78%,25% 100%,0 78%)}
 .papel i:nth-child(6n+1){background:var(--red)}.papel i:nth-child(6n+2){background:var(--yellow)}
 .papel i:nth-child(6n+3){background:var(--green)}.papel i:nth-child(6n+4){background:var(--pink)}
 .papel i:nth-child(6n+5){background:var(--orange)}.papel i:nth-child(6n){background:var(--teal)}
-main{position:relative;min-height:0}
-.slide{display:none;min-height:100%;padding:22px clamp(18px,5vw,64px) 28px;position:relative;overflow-x:clip}
-.slide.active{display:flex;align-items:center;animation:pop-in .45s ease both}
+main{position:relative;min-height:0;overflow:hidden}
+.slide{
+  display:none;height:100%;padding:22px clamp(18px,5vw,64px) 28px;
+  position:relative;overflow-x:clip;overflow-y:auto;overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;scrollbar-width:none;
+}
+.slide::-webkit-scrollbar{display:none}
+.slide.active{display:block;animation:pop-in .45s ease both}
 .theme-red{background:var(--red)}.theme-green{background:var(--green)}
 .theme-orange{background:var(--orange)}.theme-dark{background:var(--ink)}
 .theme-purple{background:var(--purple)}.theme-teal{background:var(--teal)}
-.layout{width:min(1120px,100%);margin:auto;display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(22px,5vw,64px);align-items:center}
+.layout{
+  width:min(1120px,100%);min-height:100%;margin:auto;display:grid;
+  grid-template-columns:1.05fr .95fr;gap:clamp(22px,5vw,64px);
+  align-items:center;align-content:center;
+}
 .layout.center{grid-template-columns:1fr;text-align:center;justify-items:center}
-.label{display:inline-block;background:var(--cream);color:var(--ink);font-weight:900;letter-spacing:.07em;
-  text-transform:uppercase;font-size:13px;padding:8px 12px;border-radius:99px;margin-bottom:18px}
-h1,h2{font-family:"Bowlby One","Archivo",sans-serif;text-transform:uppercase;line-height:.95;font-weight:400}
+.layout>div{min-width:0}
+.label{
+  display:inline-block;max-width:100%;background:var(--cream);color:var(--ink);
+  font-weight:900;letter-spacing:.06em;text-transform:uppercase;font-size:13px;
+  line-height:1.25;padding:8px 12px;border-radius:18px;margin-bottom:18px;
+}
+h1,h2{font-family:"Bowlby One","Archivo",sans-serif;text-transform:uppercase;line-height:.95;font-weight:400;overflow-wrap:break-word}
 h1{font-size:clamp(58px,13vw,138px)}
 h2{font-size:clamp(42px,8.5vw,92px);margin-bottom:16px}
 p{font-size:clamp(19px,3.4vw,29px);line-height:1.28;font-weight:700;max-width:680px}
@@ -49,41 +66,134 @@ p{font-size:clamp(19px,3.4vw,29px);line-height:1.28;font-weight:700;max-width:68
 .stat{background:rgba(0,0,0,.28);border:2px solid rgba(255,247,232,.55);border-radius:16px;
   padding:12px 15px;font-size:18px;font-weight:900}
 .card{
-  width:min(430px,100%);margin:auto;aspect-ratio:4/5;max-height:min(68dvh,620px);
-  border:4px solid var(--cream);border-radius:28px;padding:24px;position:relative;overflow:hidden;
-  display:flex;flex-direction:column;justify-content:space-between;gap:18px;
+  width:min(430px,100%);margin:auto;aspect-ratio:4/5;max-height:min(72dvh,640px);
+  border:4px solid var(--cream);border-radius:28px;padding:18px;position:relative;overflow:hidden;
+  display:flex;flex-direction:column;gap:16px;
   background:linear-gradient(155deg,rgba(255,247,232,.24),rgba(0,0,0,.34));
   box-shadow:0 24px 60px rgba(0,0,0,.28);
 }
-.card::after{content:"";position:absolute;width:280px;height:280px;border:28px solid rgba(255,247,232,.16);
-  border-radius:50%;right:-120px;top:-110px;animation:spin-slow 18s linear infinite}
-.card .tag{align-self:flex-start;background:var(--ink);color:var(--cream);border-radius:99px;
-  padding:7px 11px;font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;position:relative;z-index:1}
-.card svg{width:min(46%,170px);height:auto;margin:auto;color:var(--cream);position:relative;z-index:1}
-.card h3{font-family:"Bowlby One",sans-serif;font-size:clamp(28px,6vw,44px);line-height:1;text-transform:uppercase;position:relative;z-index:1}
-.card .metrics{font-weight:900;font-size:17px;line-height:1.45;position:relative;z-index:1}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;margin-top:22px;
+.thumb-wrap{
+  position:relative;flex:1;min-height:280px;border-radius:18px;overflow:hidden;
+  border:2px solid rgba(255,247,232,.65);background:#fff;
+}
+.thumb-wrap::after{
+  content:attr(data-label);position:absolute;inset:0;display:grid;place-items:center;
+  padding:24px;text-align:center;font-weight:900;font-size:19px;letter-spacing:.03em;
+  color:var(--ink);background:var(--cream);
+}
+.thumb-frame{
+  position:absolute;inset:0;width:100%;height:100%;display:block;
+  border:0;background:#fff;z-index:1;
+}
+.card .tag{
+  position:absolute;top:12px;left:12px;z-index:2;background:var(--ink);color:var(--cream);
+  border-radius:99px;padding:7px 11px;font-size:12px;font-weight:900;
+  letter-spacing:.08em;text-transform:uppercase;pointer-events:none;
+}
+.card-body{display:grid;gap:12px;position:relative;z-index:1}
+.card h3{font-family:"Bowlby One",sans-serif;font-size:clamp(28px,6vw,44px);line-height:1;text-transform:uppercase}
+.card .metrics{font-weight:900;font-size:17px;line-height:1.45}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;margin-top:22px;
   background:var(--cream);color:var(--ink);text-decoration:none;font-weight:900;font-size:18px;
-  padding:15px 21px;border-radius:99px;border:0;cursor:pointer;position:relative;z-index:1}
-.card .btn{margin-top:0;align-self:flex-start}
-.btn::before{content:"▶";font-size:13px}
+  line-height:1.15;text-align:center;padding:15px 21px;border-radius:99px;border:0;cursor:pointer;position:relative;z-index:1;
+}
+.card .btn{margin-top:0;justify-self:start}
+.btn::before{content:"▶";font-size:13px;flex:0 0 auto}
 footer{
   display:flex;align-items:center;justify-content:space-between;gap:14px;
-  padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(0,0,0,.28);
+  padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--ink);
+  position:relative;z-index:3;
 }
 .navbtn{background:var(--cream);color:var(--ink);border:0;border-radius:99px;padding:12px 18px;
-  font:900 16px "Archivo",sans-serif;cursor:pointer}
+  min-height:48px;font:900 16px "Archivo",sans-serif;cursor:pointer}
 .navbtn:disabled{opacity:.38;cursor:default}
 .counter{font-weight:900;white-space:nowrap}
 .credit{font-size:13px;font-weight:700;opacity:.92;text-align:center}
+.footer-credit{font-size:13px;font-weight:700;opacity:.92;text-align:center}
 @keyframes pop-in{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
-@keyframes spin-slow{to{transform:rotate(360deg)}}
+
+/* ===== MOBILE ===== */
 @media(max-width:760px){
-  .layout{grid-template-columns:1fr;gap:22px}
-  .slide{align-items:flex-start}
-  .card{aspect-ratio:16/11;max-height:none}
-  .card svg{width:96px}
-  .credit{display:none}
+  header{padding:10px 12px 0}
+  .progress{gap:4px;margin-bottom:8px}
+  .progress i{height:4px}
+  .papel{gap:4px}
+  .papel i{flex:1 1 0;height:28px}
+  .slide{padding:18px 16px 22px}
+  .layout{
+    grid-template-columns:minmax(0,1fr);gap:18px;
+    align-items:stretch;align-content:center;
+  }
+  .layout.center{justify-items:stretch}
+  .label{font-size:11px;padding:7px 10px;margin-bottom:12px}
+  h1{font-size:clamp(47px,15vw,68px)}
+  h2{font-size:clamp(36px,11vw,52px);margin-bottom:10px}
+  p{font-size:18px;line-height:1.35}
+  .num{font-size:64px;margin:8px 0 0}
+  .stats{gap:8px;margin-top:16px}
+  .stat{
+    flex:1 1 28%;min-width:0;text-align:center;
+    padding:10px 7px;font-size:14px;border-radius:13px;
+  }
+  .card{
+    width:100%;max-width:430px;aspect-ratio:auto;max-height:none;min-height:0;
+    padding:14px;gap:14px;border-width:3px;border-radius:22px;
+  }
+  .thumb-wrap{
+    flex:none;width:100%;aspect-ratio:4/5;min-height:300px;max-height:56dvh;
+    border-radius:16px;
+  }
+  .thumb-wrap::after{font-size:18px}
+  .card h3{font-size:29px}
+  .card .metrics{font-size:15px}
+  .btn{min-height:48px;padding:13px 18px;font-size:16px}
+  .layout>div>.btn{width:100%;max-width:360px}
+  .layout.center .btn{margin-inline:auto}
+  .card .btn{justify-self:stretch;width:100%}
+  footer{gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+  .footer-credit{display:none}
+  .navbtn{flex:0 0 112px;padding:12px 10px}
+  .counter{flex:1;text-align:center}
+}
+@media(max-width:380px){
+  .slide{padding-inline:14px}
+  h1{font-size:44px}
+  h2{font-size:33px}
+  p{font-size:17px}
+  .label{font-size:10.5px}
+  .card{padding:12px}
+  .thumb-wrap{min-height:260px}
+  .card h3{font-size:26px}
+  .navbtn{flex-basis:96px;font-size:15px}
+  .counter{font-size:14px}
+}
+@media(max-width:760px) and (max-height:700px){
+  .slide{padding-top:14px;padding-bottom:18px}
+  .layout{gap:14px}
+  h2{font-size:34px}
+  p{font-size:16.5px}
+  .num{font-size:54px}
+  .stats{margin-top:12px}
+  .thumb-wrap{aspect-ratio:1/1;min-height:240px;max-height:48dvh}
+  .card h3{font-size:25px}
+}
+@media(orientation:landscape) and (max-height:540px){
+  header{padding-top:8px}
+  .progress{margin-bottom:0}
+  .papel{display:none}
+  .slide{padding:14px 22px}
+  .layout{grid-template-columns:1.05fr .95fr;gap:24px}
+  .layout.center{grid-template-columns:1fr}
+  h1{font-size:54px}
+  h2{font-size:38px;margin-bottom:8px}
+  p{font-size:17px}
+  .num{font-size:52px}
+  .card{aspect-ratio:auto;min-height:0;height:100%;max-height:none;padding:14px;gap:12px}
+  .thumb-wrap{flex:1;min-height:0;aspect-ratio:auto;max-height:none}
+  .card h3{font-size:26px}
+  footer{padding-top:8px;padding-bottom:calc(8px + env(safe-area-inset-bottom))}
+  .navbtn{min-height:42px;padding:9px 14px}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
@@ -108,94 +218,149 @@ footer{
   <section class="slide theme-green"><div class="layout">
     <div><span class="label">A noite mais louca</span><h2>Last Night</h2>
     <p>Festa, dança, ponchos e sombreros. Aquela noite que ninguém queria que acabasse.</p></div>
-    <article class="card"><span class="tag">media-1</span>
-      <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"><path d="M68 12a39 39 0 1 0 20 55A43 43 0 0 1 68 12Z"/><path d="M76 14v14M69 21h14"/></svg>
-      <h3>A noite mais louca</h3><a class="btn" href="https://www.instagram.com/lasficheras/" target="_blank" rel="noopener">Ver no Instagram</a>
+    <article class="card">
+      <div class="thumb-wrap" data-label="A carregar do Instagram…" data-embed="https://www.instagram.com/reel/DYReprHEpYU/embed/">
+        <span class="tag">media-1</span>
+      </div>
+      <div class="card-body">
+        <h3>A noite mais louca</h3>
+        <a class="btn" href="https://www.instagram.com/reel/DYReprHEpYU/" target="_blank" rel="noopener">Ver no Instagram</a>
+      </div>
     </article></div></section>
 
   <section class="slide theme-orange"><div class="layout">
     <div><span class="label">O momento mais engraçado</span><h2>Não entregues o prato</h2>
     <p>A funcionária que não queria entregar o prato ao cliente.</p></div>
-    <article class="card"><span class="tag">media-2</span>
-      <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"><circle cx="50" cy="50" r="38"/><path d="M34 42h.1M66 42h.1M32 62c8 10 28 10 36 0"/></svg>
-      <h3>O momento mais engraçado</h3><a class="btn" href="https://www.instagram.com/lasficheras/" target="_blank" rel="noopener">Ver no Instagram</a>
+    <article class="card">
+      <div class="thumb-wrap" data-label="A carregar do Instagram…" data-embed="https://www.instagram.com/reel/DcIq4XREXzz/embed/">
+        <span class="tag">media-2</span>
+      </div>
+      <div class="card-body">
+        <h3>O momento mais engraçado</h3>
+        <a class="btn" href="https://www.instagram.com/reel/DcIq4XREXzz/" target="_blank" rel="noopener">Ver no Instagram</a>
+      </div>
     </article></div></section>
 
   <section class="slide theme-dark"><div class="layout">
     <div><span class="label">O prato estrela</span><h2>Tacos e cheese pull</h2>
     <p>Chama na cozinha, queijo a esticar e mesa cheia.</p></div>
-    <article class="card"><span class="tag">media-3</span>
-      <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"><path d="M14 70a36 36 0 0 1 72 0Z"/><path d="M14 70h72M30 48c4-8 10-8 14 0M52 42c4-8 10-8 14 0"/></svg>
-      <h3>O prato estrela</h3><a class="btn" href="https://www.instagram.com/lasficheras/" target="_blank" rel="noopener">Ver no Instagram</a>
+    <article class="card">
+      <div class="thumb-wrap" data-label="A carregar do Instagram…" data-embed="https://www.instagram.com/reel/DbK34vQFYYS/embed/">
+        <span class="tag">media-3</span>
+      </div>
+      <div class="card-body">
+        <h3>O prato estrela</h3>
+        <a class="btn" href="https://www.instagram.com/reel/DbK34vQFYYS/" target="_blank" rel="noopener">Ver no Instagram</a>
+      </div>
     </article></div></section>
 
   <section class="slide theme-purple"><div class="layout">
     <div><span class="label">A pergunta do ano</span><h2>Quem paga a conta?</h2>
     <p>Todos a querer pagar ao mesmo tempo.</p></div>
-    <article class="card"><span class="tag">media-4</span>
-      <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"><path d="M28 12h44v76l-8-6-7 6-7-6-7 6-7-6-8 6Z"/><path d="M42 34c2-7 15-7 16 1 1 7-8 7-8 14M50 60h.1"/></svg>
-      <h3>Quem paga a conta?</h3><a class="btn" href="https://www.instagram.com/lasficheras/" target="_blank" rel="noopener">Ver no Instagram</a>
+    <article class="card">
+      <div class="thumb-wrap" data-label="A carregar do Instagram…" data-embed="https://www.instagram.com/reel/DW0x7klDVEV/embed/">
+        <span class="tag">media-4</span>
+      </div>
+      <div class="card-body">
+        <h3>Quem paga a conta?</h3>
+        <a class="btn" href="https://www.instagram.com/reel/DW0x7klDVEV/" target="_blank" rel="noopener">Ver no Instagram</a>
+      </div>
     </article></div></section>
 
   <section class="slide theme-teal"><div class="layout">
     <div><span class="label">Melhor em grupo</span><h2>Aniversário à mesa</h2>
     <p>Bolo, palmas e a sala toda a celebrar.</p></div>
-    <article class="card"><span class="tag">media-5</span>
-      <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"><path d="M18 88V54h64v34M18 70h64M34 54V38M50 54V34M66 54V38M34 28h.1M50 24h.1M66 28h.1"/></svg>
-      <h3>Melhor em grupo</h3><a class="btn" href="https://www.instagram.com/lasficheras/" target="_blank" rel="noopener">Ver no Instagram</a>
+    <article class="card">
+      <div class="thumb-wrap" data-label="A carregar do Instagram…" data-embed="https://www.instagram.com/reel/DXq2mAtgFvp/embed/">
+        <span class="tag">media-5</span>
+      </div>
+      <div class="card-body">
+        <h3>Melhor em grupo</h3>
+        <a class="btn" href="https://www.instagram.com/reel/DXq2mAtgFvp/" target="_blank" rel="noopener">Ver no Instagram</a>
+      </div>
     </article></div></section>
 
   <section class="slide theme-red"><div class="layout">
     <div><span class="label">Making vs. Made</span><h2>Da cozinha para a mesa</h2>
     <p>O making na cozinha e no bar, o made já à mesa.</p></div>
-    <article class="card"><span class="tag">media-6</span>
-      <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"><path d="M16 72a34 34 0 0 1 68 0M10 82h80M50 30v-8M38 22h24"/></svg>
-      <h3>Making vs. Made</h3><a class="btn" href="https://www.instagram.com/lasficheras/" target="_blank" rel="noopener">Ver no Instagram</a>
+    <article class="card">
+      <div class="thumb-wrap" data-label="A carregar do Instagram…" data-embed="https://www.instagram.com/reel/Dcasc03CsPt/embed/">
+        <span class="tag">media-6</span>
+      </div>
+      <div class="card-body">
+        <h3>Making vs. Made</h3>
+        <a class="btn" href="https://www.instagram.com/reel/Dcasc03CsPt/" target="_blank" rel="noopener">Ver no Instagram</a>
+      </div>
     </article></div></section>
 
   <section class="slide theme-green"><div class="layout">
     <div><span class="label">A terapia do ano</span><h2>Terapia de tacos</h2>
     <p>Há dias em que a resposta está num taco.</p></div>
-    <article class="card"><span class="tag">media-7</span>
-      <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round"><path d="M50 86S14 62 14 36a19 19 0 0 1 36-8 19 19 0 0 1 36 8c0 26-36 50-36 50Z"/></svg>
-      <h3>A terapia do ano</h3><a class="btn" href="https://www.instagram.com/lasficheras/" target="_blank" rel="noopener">Ver no Instagram</a>
+    <article class="card">
+      <div class="thumb-wrap" data-label="A carregar do Instagram…" data-embed="https://www.instagram.com/reel/DbAkm8SjjpR/embed/">
+        <span class="tag">media-7</span>
+      </div>
+      <div class="card-body">
+        <h3>A terapia do ano</h3>
+        <a class="btn" href="https://www.instagram.com/reel/DbAkm8SjjpR/" target="_blank" rel="noopener">Ver no Instagram</a>
+      </div>
     </article></div></section>
 
   <section class="slide theme-orange"><div class="layout">
     <div><span class="label">A frase do ano</span><h2>Sabores que juntam todos à mesa</h2></div>
-    <article class="card"><span class="tag">media-8</span>
-      <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round"><path d="M16 18h68v48H48L28 84V66H16Z"/><path d="M32 38h36M32 52h24"/></svg>
-      <h3>A frase do ano</h3><a class="btn" href="https://www.instagram.com/lasficheras/" target="_blank" rel="noopener">Ver no Instagram</a>
+    <article class="card">
+      <div class="thumb-wrap" data-label="A carregar do Instagram…" data-embed="https://www.instagram.com/reel/Da2RbY6Dbki/embed/">
+        <span class="tag">media-8</span>
+      </div>
+      <div class="card-body">
+        <h3>A frase do ano</h3>
+        <a class="btn" href="https://www.instagram.com/reel/Da2RbY6Dbki/" target="_blank" rel="noopener">Ver no Instagram</a>
+      </div>
     </article></div></section>
 
   <section class="slide theme-purple"><div class="layout">
     <div><span class="label">Este foi o post com mais comentários</span>
     <h2>Procura-se criadores de conteúdo</h2><div class="num">39</div><p>comentários</p>
     <div class="stats"><span class="stat">115 gostos</span><span class="stat">39 comentários</span></div></div>
-    <article class="card"><span class="tag">Post</span>
-      <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round"><path d="M16 18h68v48H48L28 84V66H16Z"/><path d="M34 42h.1M50 42h.1M66 42h.1"/></svg>
-      <h3>Mais comentários</h3><div class="metrics">115 gostos · 39 comentários</div>
-      <a class="btn" href="https://www.instagram.com/p/Dg3lSmfCeYJ/" target="_blank" rel="noopener">Ver o post</a>
+    <article class="card">
+      <div class="thumb-wrap" data-label="A carregar do Instagram…" data-embed="https://www.instagram.com/p/Dg3lSmfCeYJ/embed/">
+        <span class="tag">Post</span>
+      </div>
+      <div class="card-body">
+        <h3>Mais comentários</h3>
+        <div class="metrics">115 gostos · 39 comentários</div>
+        <a class="btn" href="https://www.instagram.com/p/Dg3lSmfCeYJ/" target="_blank" rel="noopener">Ver o post</a>
+      </div>
     </article></div></section>
 
   <section class="slide theme-teal"><div class="layout">
     <div><span class="label">Criador de conteúdo com mais comentários e views</span><h2>@lisbonbites</h2>
     <p>Obrigado por ajudares a espalhar o sabor, a energia e as noites do Las Ficheras. A tua mesa está sempre posta.</p>
     <div class="stats"><span class="stat">169 mil views</span><span class="stat">625 gostos</span><span class="stat">26 comentários</span></div></div>
-    <article class="card"><span class="tag">media-9</span>
-      <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="7"><rect x="14" y="28" width="72" height="52" rx="12"/><circle cx="50" cy="54" r="15"/><path d="M34 28l8-12h16l8 12"/></svg>
-      <h3>@lisbonbites</h3><div class="metrics">169 mil views · 625 gostos · 26 comentários</div>
-      <a class="btn" href="https://www.instagram.com/reel/DaTEqGoMCm3/" target="_blank" rel="noopener">Ver o reel</a>
+    <article class="card">
+      <div class="thumb-wrap" data-label="A carregar do Instagram…" data-embed="https://www.instagram.com/reel/DaTEqGoMCm3/embed/">
+        <span class="tag">media-9</span>
+      </div>
+      <div class="card-body">
+        <h3>@lisbonbites</h3>
+        <div class="metrics">169 mil views · 625 gostos · 26 comentários</div>
+        <a class="btn" href="https://www.instagram.com/reel/DaTEqGoMCm3/" target="_blank" rel="noopener">Ver o reel</a>
+      </div>
     </article></div></section>
 
   <section class="slide theme-red"><div class="layout">
     <div><span class="label">Este foi o post com mais views</span><h2>Hot Rum Punch</h2>
     <div class="num">316 mil</div><p>views</p>
     <div class="stats"><span class="stat">316 mil views</span><span class="stat">1.380 gostos</span><span class="stat">20 comentários</span></div></div>
-    <article class="card"><span class="tag">media-10</span>
-      <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"><path d="M24 36h46v48H24ZM70 46h8a12 12 0 0 1 0 24h-8M42 28c-8-8 8-10 0-20M58 28c-8-8 8-10 0-20"/></svg>
-      <h3>Hot Rum Punch</h3><div class="metrics">316 mil views · 1.380 gostos · 20 comentários</div>
-      <a class="btn" href="https://www.instagram.com/reel/DSDW7mZEnE7/" target="_blank" rel="noopener">Ver o reel</a>
+    <article class="card">
+      <div class="thumb-wrap" data-label="A carregar do 【entity-Instagram¦canonical_name=Instagram】…" data-embed="https://www.instagram.com/reel/DSDW7mZEnE7/embed/">
+        <span class="tag">media-10</span>
+      </div>
+      <div class="card-body">
+        <h3>Hot Rum Punch</h3>
+        <div class="metrics">316 mil views · 1.380 gostos · 20 comentários</div>
+        <a class="btn" href="https://www.instagram.com/reel/DSDW7mZEnE7/" target="_blank" rel="noopener">Ver o reel</a>
+      </div>
     </article></div></section>
 
   <section class="slide theme-dark"><div class="layout center">
@@ -208,7 +373,7 @@ footer{
 
 <footer>
   <button class="navbtn" id="prev" type="button">Anterior</button>
-  <span class="credit">developed by creativediscovery.eu</span>
+  <span class="footer-credit">developed by creativediscovery.eu</span>
   <span class="counter" id="counter">1 / 13</span>
   <button class="navbtn" id="next" type="button">Seguinte</button>
 </footer>
@@ -221,30 +386,68 @@ const counter=document.getElementById('counter');
 const prev=document.getElementById('prev');
 const next=document.getElementById('next');
 let current=0;
+
 slides.forEach(()=>progress.appendChild(document.createElement('i')));
 const bars=[...progress.children];
+
+function loadEmbed(index){
+  const slide=slides[index];
+  if(!slide)return;
+  const wrap=slide.querySelector('.thumb-wrap[data-embed]');
+  if(!wrap||wrap.querySelector('iframe'))return;
+
+  const iframe=document.createElement('iframe');
+  iframe.className='thumb-frame';
+  iframe.src=wrap.dataset.embed;
+  iframe.title='Conteúdo do Instagram';
+  iframe.loading='lazy';
+  iframe.allow='autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share';
+  iframe.allowFullscreen=true;
+  wrap.appendChild(iframe);
+}
+
 function show(index){
   current=Math.max(0,Math.min(index,slides.length-1));
-  slides.forEach((slide,i)=>slide.classList.toggle('active',i===current));
+  slides.forEach((slide,i)=>{
+    slide.classList.toggle('active',i===current);
+    if(i===current)slide.scrollTop=0;
+  });
   bars.forEach((bar,i)=>bar.classList.toggle('on',i<=current));
   counter.textContent=(current+1)+' / '+slides.length;
   prev.disabled=current===0;
   next.disabled=current===slides.length-1;
+  loadEmbed(current);
+  loadEmbed(current+1);
 }
+
 prev.addEventListener('click',()=>show(current-1));
 next.addEventListener('click',()=>show(current+1));
+
 document.addEventListener('keydown',event=>{
   if(event.key==='ArrowLeft')show(current-1);
   if(event.key==='ArrowRight')show(current+1);
 });
+
 let startX=null;
-document.addEventListener('touchstart',event=>{startX=event.changedTouches[0].clientX},{passive:true});
-document.addEventListener('touchend',event=>{
-  if(startX===null)return;
-  const dx=event.changedTouches[0].clientX-startX;
-  if(Math.abs(dx)>48)show(current+(dx<0?1:-1));
-  startX=null;
+let startY=null;
+
+document.addEventListener('touchstart',event=>{
+  if(event.target.closest('a,button,iframe'))return;
+  startX=event.changedTouches[0].clientX;
+  startY=event.changedTouches[0].clientY;
 },{passive:true});
+
+document.addEventListener('touchend',event=>{
+  if(startX===null||startY===null)return;
+  const dx=event.changedTouches[0].clientX-startX;
+  const dy=event.changedTouches[0].clientY-startY;
+  if(Math.abs(dx)>56&&Math.abs(dx)>Math.abs(dy)*1.4){
+    show(current+(dx<0?1:-1));
+  }
+  startX=null;
+  startY=null;
+},{passive:true});
+
 show(0);
 </script>
 </body>
