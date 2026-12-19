@@ -1,0 +1,51 @@
+@import url('https://fonts.googleapis.com/css2?family=Bowlby+One&family=Archivo:wght@500;600;700;800;900&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --red: #d92323;
+  --red-deep: #a8121a;
+  --green: #0c6b3a;
+  --green-deep: #073d24;
+  --orange: #ff7a1a;
+  --yellow: #ffc21c;
+  --cream: #fff3d6;
+  --ink: #241105;
+}
+
+html, body {
+  margin: 0;
+  background: var(--red);
+  font-family: 'Archivo', system-ui, sans-serif;
+}
+
+.font-display {
+  font-family: 'Bowlby One', 'Archivo', system-ui, sans-serif;
+  letter-spacing: 0.01em;
+}
+
+.reel-wrap {
+  width: min(84vw, 330px, calc((100dvh - 360px) * 0.5625));
+  min-width: 190px;
+}
+
+@keyframes pop-in {
+  from { opacity: 0; transform: translateY(14px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.pop-in {
+  animation: pop-in 0.45s cubic-bezier(0.2, 0.9, 0.25, 1.2) both;
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.spin-slow {
+  animation: spin-slow 16s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spin-slow, .pop-in { animation: none; }
+}
